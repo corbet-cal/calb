@@ -1,0 +1,182 @@
+{
+ "common": {
+  "bookingHorizonDays": null,
+  "bufferAfterMin": 60,
+  "bufferBeforeMin": 60,
+  "calendarView": "month",
+  "enabled": true,
+  "location": {
+   "type": "link",
+   "value": "@RIVERSIDE_STUDIO_URL@"
+  },
+  "maxAdditionalGuests": 5,
+  "minNoticeMin": 120,
+  "notesMode": "optional",
+  "pendingBlocksSlot": true,
+  "pendingExpiryHours": null,
+  "reminderMinutes": null,
+  "requiresConfirmation": false,
+  "slotIntervalMin": null,
+  "visibility": "public"
+ },
+ "eventTypes": {
+  "coffee": {
+   "description": "Example one",
+   "lengths": [
+    15,
+    30,
+    45
+   ],
+   "position": 1,
+   "questions": [
+    "phone:required",
+    "topic:required",
+    "linkedin:required"
+   ],
+   "title": "Coffee Chat"
+  },
+  "consulting": {
+   "description": "Example paid meeting. Price: CHF 100.",
+   "lengths": [
+    60
+   ],
+   "pendingExpiryHours": 48,
+   "position": 2,
+   "questions": [
+    "phone:optional",
+    "topic:required"
+   ],
+   "requiresConfirmation": true,
+   "title": "Paid Consulting"
+  },
+  "coworking": {
+   "description": "Work together to boost focus & motivation",
+   "lengths": [
+    60
+   ],
+   "position": 3,
+   "questions": [
+    "phone:required",
+    "topic:required",
+    "linkedin:required"
+   ],
+   "title": "Coworking"
+  },
+  "interview": {
+   "description": "Example two",
+   "lengths": [
+    30,
+    45,
+    60
+   ],
+   "position": 4,
+   "questions": [
+    "phone:required",
+    "topic:required",
+    "linkedin:required"
+   ],
+   "title": "Interview"
+  },
+  "presentation": {
+   "description": "Kick-off session to align on key concepts",
+   "lengths": [
+    15,
+    30
+   ],
+   "position": 5,
+   "questions": [
+    "phone:optional",
+    "linkedin:required"
+   ],
+   "title": "Primer"
+  },
+  "private-session": {
+   "bufferAfterMin": 0,
+   "bufferBeforeMin": 0,
+   "description": null,
+   "lengths": [
+    15
+   ],
+   "position": 6,
+   "questions": [],
+   "title": "Private Session",
+   "visibility": "private"
+  }
+ },
+ "extraLengthSection": "Other lengths",
+ "finePrint": {
+  "heading": "Small print",
+  "text": "@FINE_PRINT@"
+ },
+ "host": {
+  "bio": "Example motto.",
+  "displayName": "Example Desk",
+  "timeZone": "Europe/Zurich",
+  "title": null,
+  "username": "host"
+ },
+ "hours": {
+  "weekly": {
+   "fri": [
+    [
+     "07:00",
+     "20:00"
+    ]
+   ],
+   "mon": [
+    [
+     "07:00",
+     "20:00"
+    ]
+   ],
+   "sat": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "sun": [
+    [
+     "10:00",
+     "18:00"
+    ]
+   ],
+   "thu": [
+    [
+     "07:00",
+     "20:00"
+    ]
+   ],
+   "tue": [
+    [
+     "07:00",
+     "20:00"
+    ]
+   ],
+   "wed": [
+    [
+     "07:00",
+     "20:00"
+    ]
+   ]
+  }
+ },
+ "otherLengthsLabel": "Other lengths",
+ "questionDefs": {
+  "linkedin": {
+   "helpText": "Link to your LinkedIn profile",
+   "kind": "short_text",
+   "label": "LinkedIn"
+  },
+  "phone": {
+   "helpText": null,
+   "kind": "short_text",
+   "label": "Phone number"
+  },
+  "topic": {
+   "helpText": null,
+   "kind": "short_text",
+   "label": "What is this meeting about?"
+  }
+ }
+}
