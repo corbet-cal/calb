@@ -4,7 +4,7 @@
 # Needs sqlite3 and curl, and CALRS_SRC = a calrs source tree (the server reads its templates/ from the working directory). Runs calrs on 127.0.0.1:3917 for the page check; leaves nothing outside its temporary directory.
 set -euo pipefail
 calrs=$1 calb=$2 decl=$3
-work=$(mktemp -d); trap 'kill "${srv:-0}" 2>/dev/null || true; rm -f "$work"/*; rmdir "$work" 2>/dev/null || true' EXIT
+work=$(mktemp -d); trap 'kill "${serverpid:-0}" 2>/dev/null || true; rm -f "$work"/*; rmdir "$work" 2>/dev/null || true' EXIT
 printf '%s\n' 'https://studio.example/room' > "$work/url"
 printf '%s\n' 'Example small print.' > "$work/fine"
 args=(--db "$work/calrs.db" --declaration "$decl" --set-file "RIVERSIDE_STUDIO_URL=$work/url" --set-file "FINE_PRINT=$work/fine")
@@ -19,7 +19,7 @@ sqlite3 "$work/calrs.db" "update event_types set title='Coffee' where slug='coff
 "$calb" apply "${args[@]}"
 echo "== types"; sqlite3 -header "$work/calrs.db" "select slug, duration_min d, buffer_before b, min_notice_min n, visibility v, requires_confirmation c, section from event_types order by coalesce(page_position,9999)"
 echo "== pages"
-(cd "${CALRS_SRC:?set CALRS_SRC to a calrs source tree}" && CALRS_BASE_URL=http://127.0.0.1:3917 exec "$calrs" --data-dir "$work" serve --port 3917 >"$work/serve.log" 2>&1) & srv=$!
+(cd "${CALRS_SRC:?set CALRS_SRC to a calrs source tree}" && CALRS_BASE_URL=http://127.0.0.1:3917 exec "$calrs" --data-dir "$work" serve --port 3917 >"$work/serve.log" 2>&1) & serverpid=$!
 for i in 1 2 3 4 5 6 7 8 9 10; do curl -s -o /dev/null http://127.0.0.1:3917/ && break; read -t 1 _ </dev/null || true; done
 u=$(sqlite3 "$work/calrs.db" 'select username from users')
 curl -s "http://127.0.0.1:3917/u/$u" | { grep -o 'href="/u/[^"]*"' || true; } | sort -u
