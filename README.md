@@ -1,5 +1,9 @@
 # calb
 
+<!-- ccid:security:begin (rendered by ccid render; do not edit by hand) -->
+**Security and dependencies:** watched by Renovate (with OSV vulnerability alerts); an update is merged only when its tests pass. See the [security policy](SECURITY.md).
+<!-- ccid:security:end -->
+
 Calendar booking tool of the calendar family. It makes a [calrs](https://cal.rs) booking page hold exactly a declaration.
 
 calrs keeps its booking types, weekly hours, booking questions and the host's page profile in its own SQLite database; its command line sets only a few of them and there is
