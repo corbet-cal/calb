@@ -10,7 +10,11 @@
 //! time; an unfilled one is an error, so a placeholder can never reach a public page.
 
 use anyhow::{anyhow, bail, Context, Result};
-use rusqlite::{params_from_iter, types::ValueRef, Connection, ToSql, TransactionBehavior};
+use rusqlite::{
+    params_from_iter,
+    types::{Assign, ValueRef},
+    Connection, ToSql, TransactionBehavior,
+};
 use serde::Deserialize;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -214,11 +218,11 @@ impl Val {
 }
 
 impl ToSql for Val {
-    fn to_sql(&self) -> rusqlite::Result<rusqlite::types::ToSqlOutput<'_>> {
+    fn to_sql(&self, a: Assign<'_>) -> rusqlite::Result<()> {
         match self {
-            Val::Null => rusqlite::types::Null.to_sql(),
-            Val::Int(i) => i.to_sql(),
-            Val::Text(s) => s.to_sql(),
+            Val::Null => a.assign_null(),
+            Val::Int(i) => a.assign_int(*i),
+            Val::Text(s) => s.as_str().to_sql(a),
         }
     }
 }
