@@ -27,4 +27,4 @@ The declaration is JSON; its shape is `src/lib.rs` (`Declaration`) and `tests/de
 * `cargo test`: apply, apply again (no change), change one value (one change), lengths, placeholders, undeclared items.
 * `tests/real.sh CALRS_BINARY CALB_BINARY DECLARATION` with `CALRS_SRC` set: the same against a real calrs with an empty database, and the pages read back over HTTP.
 
-Licence: LGPL-3.0-or-later.
+Licence: `LGPL-3.0-only WITH LGPL-3.0-linking-exception`; see `LICENSE`.
